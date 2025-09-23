@@ -13,11 +13,11 @@
       backdrop-filter: blur(6px); 
     }
 
-    /* ================= Carousel Styles ================= */
+    /* ================= Fade Carousel Styles (Boxed) ================= */
     .carousel-container {
       width: 100%;
-      max-width: 250px;
-      height: 250px;
+      max-width: 250px;   /* Boxed width */
+      height: 250px;      /* Boxed height */
       margin: auto;
       overflow: hidden;
       position: relative;
@@ -26,15 +26,24 @@
     }
 
     .carousel {
-      display: flex;
-      transition: transform 1s ease-in-out;
+      position: relative;
       width: 100%;
       height: 100%;
     }
 
     .slide {
-      flex: 0 0 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 1;
     }
 
     .slide img {
@@ -42,12 +51,12 @@
       height: 100%;
       object-fit: cover;
       border-radius: 10px;
-      display: block;
     }
 
-    /* Mobile responsive tweaks */
+    /* Responsive adjustments */
     @media screen and (max-width: 480px) {
       .carousel-container {
+        max-width: 200px;
         height: 200px;
       }
     }
@@ -70,7 +79,6 @@
 
       <!-- ================= Action Buttons ================= -->
       <div class="mt-6 grid gap-3" style="color: white;">
-        <!-- Call button -->
         <a href="tel:+917095094508" class="btn-action flex items-center justify-between px-4 py-3 rounded-xl bg-white/6 hover:bg-white/10">
           <div class="flex items-center gap-3"><i class='bx bx-phone-call text-2xl'></i>
             <div>
@@ -81,7 +89,6 @@
           <i class='bx bx-chevron-right'></i>
         </a>
 
-        <!-- Instagram -->
         <a href="https://www.instagram.com/" target="_blank" class="btn-action flex items-center justify-between px-4 py-3 rounded-xl bg-white/6 hover:bg-white/10">
           <div class="flex items-center gap-3"><i class='bx bxl-instagram text-2xl'></i>
             <div>
@@ -92,7 +99,6 @@
           <i class='bx bx-chevron-right'></i>
         </a>
 
-        <!-- Google Maps -->
         <a href="https://www.google.com/maps?q=14.4242609,80.0072452" target="_blank" class="btn-action flex items-center justify-between px-4 py-3 rounded-xl bg-white/6 hover:bg-white/10">
           <div class="flex items-center gap-3"><i class='bx bx-map text-2xl'></i>
             <div>
@@ -103,7 +109,6 @@
           <i class='bx bx-chevron-right'></i>
         </a>
 
-        <!-- WhatsApp -->
         <a id="whatsappMain" href="#" class="btn-action flex items-center justify-between px-4 py-3 rounded-xl bg-emerald-600/90 hover:brightness-105">
           <div class="flex items-center gap-3"><i class='bx bxl-whatsapp text-2xl'></i>
             <div>
@@ -115,45 +120,18 @@
         </a>
       </div>
 
-      <!-- ================= Image Gallery ================= -->
-      <!-- <div class="mt-6">
-        <h3 class="text-sm text-slate-300 mb-4" style="color: beige;">Our Service Brands</h3>
-        <div class="grid grid-cols-2 gap-4">
-          <div class="w-full overflow-hidden rounded-xl">
-            <img src="johnson.jpeg" alt="Johnson" class="w-full h-50 object-cover rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300" onclick="openModal(this.src)">
-          </div>
-          <div class="w-full overflow-hidden rounded-xl">
-            <img src="kone.jpeg" alt="Kone" class="w-full h-50 object-cover rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300" onclick="openModal(this.src)">
-          </div>
-          <div class="w-full overflow-hidden rounded-xl">
-            <img src="schindler.webp" alt="Schindler" class="w-full h-50 object-cover rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300" onclick="openModal(this.src)">
-          </div>
-          <div class="w-full overflow-hidden rounded-xl">
-            <img src="otis.jpg" alt="Otis" class="w-full h-50 object-cover rounded-xl shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300" onclick="openModal(this.src)">
-          </div>
-        </div>
-      </div> -->
-
-      <!-- ================= Fullscreen Modal ================= -->
-      <!-- <div id="imageModal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50 p-4">
-        <button onclick="closeModal()" class="absolute top-4 right-4 text-white text-3xl font-bold">&times;</button>
-        <img id="modalImage" src="" class="max-h-[90vh] max-w-[90vw] rounded-xl shadow-2xl border-2 border-white">
-      </div> -->
-
-      <!-- ================= Auto-Sliding Carousel ================= -->
-       <div class="mt-6">
-      <h3 class="text-lg text-slate-400 text-center mb-3" style="color: white; font-weight: bold;">Our Brands</h3>
-      <div class="col-md-6">
+      <!-- ================= Fade Carousel (Boxed) ================= -->
+      <div class="mt-6">
+        <h3 class="text-lg text-slate-400 text-center mb-3" style="color: white; font-weight: bold;">Our Brands</h3>
         <div class="carousel-container">
           <div class="carousel" id="carousel">
-            <div class="slide"><img src="klm.jpg" alt="Slide 1"></div>
+            <div class="slide active"><img src="klm.jpg" alt="Slide 1"></div>
             <div class="slide"><img src="subhamasthu.webp" alt="Slide 2"></div>
             <div class="slide"><img src="southindia.webp" alt="Slide 3"></div>
             <div class="slide"><img src="CMR.webp" alt="Slide 4"></div>
             <div class="slide"><img src="kalamandir.webp" alt="Slide 5"></div>
           </div>
         </div>
-      </div>
       </div>
 
       <!-- ================= Contact Form ================= -->
@@ -200,39 +178,26 @@
       window.open(wa, '_blank');
     });
 
-    // Open/Close modal
-    function openModal(src) {
-      document.getElementById('imageModal').classList.remove('hidden');
-      document.getElementById('modalImage').src = src;
-    }
-    function closeModal() {
-      document.getElementById('imageModal').classList.add('hidden');
-    }
-    document.getElementById('imageModal').addEventListener('click', function (e) {
-      if (e.target === this) closeModal();
-    });
-
-    /* ================= Carousel Auto-Slide ================= */
+    /* ================= Fade Carousel Auto-Slide ================= */
     let currentIndex = 0;
-    const carousel = document.getElementById("carousel");
     const slides = document.querySelectorAll(".slide");
     const totalSlides = slides.length;
 
-    function nextSlide() {
-      currentIndex++;
-      carousel.style.transition = "transform 1s ease-in-out";
-      carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-      // Reset to first after last slide
-      if (currentIndex >= totalSlides) {
-        setTimeout(() => {
-          carousel.style.transition = "none";
-          carousel.style.transform = "translateX(0%)";
-          currentIndex = 0;
-        }, 1000);
-      }
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) {
+          slide.classList.add("active");
+        }
+      });
     }
-    setInterval(nextSlide, 3000); // auto-slide every 3s
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      showSlide(currentIndex);
+    }
+
+    setInterval(nextSlide, 3000); // auto-change every 3s
   </script>
 </body>
 </html>
